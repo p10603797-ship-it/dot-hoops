@@ -1,0 +1,65 @@
+name: Dot Hoops Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dot-hoops-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'p10603797-ship-it/dot-hoops' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the Dot Hoops release
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+          import assert from 'node:assert/strict'
+          import {sep} from 'node:path'
+          import {createHash} from 'node:crypto'
+          const sha=data=>createHash('sha256').update(data).digest('hex')
+          const raw=fs.readFileSync('web-manifest.json')
+          assert.equal(sha(raw),'a2a254b42a6a33c4d600ba34b524102b8155eb998e097aaec111b3ae6edb7b30','Manifest mismatch')
+          const {title,files}=JSON.parse(raw)
+          assert.equal(title,'Dot Hoops')
+          const names=files.map(f=>f.name).sort()
+          for(const name of ['index.html','game.wasm','game.js','main.js','scene.js','sound.js','sw.js','assets/arena.glb','assets/player.glb','assets/ball.glb','assets/ref.glb','assets/controls.png','assets/court.mp3','assets/arena.mp3','assets/park.mp3'])assert(names.includes(name),name)
+          assert(fs.lstatSync('web').isDirectory())
+          const actual=fs.readdirSync('web',{recursive:true}).filter(n=>{
+            const st=fs.lstatSync('web/'+n)
+            assert(!st.isSymbolicLink()&&(st.isFile()||n==='assets'),n)
+            return st.isFile()
+          }).map(n=>n.split(sep).join('/')).sort()
+          assert.deepEqual(actual,names)
+          for(const f of files){
+            const data=fs.readFileSync('web/'+f.name)
+            assert.equal(data.length,f.bytes,f.name)
+            assert.equal(sha(data),f.sha256,f.name)
+          }
+          assert(WebAssembly.validate(fs.readFileSync('web/game.wasm')))
+          console.log('Verified',files.length,'Dot Hoops files')
+          NODE
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dot Hoops</title>
+<meta name="theme-color" content="#121519">
+<link rel="icon" href="assets/dot.svg"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="sound.js">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="assets/forgegui.css">
+</head><body>
+<canvas id="court" aria-label="Dot Hoops basketball court"></canvas>
+<div id="tint"></div>
+<header><button class="brand" id="home" aria-label="Dot Hoops home"><img src="assets/dot.svg" alt="">DOT HOOPS</button>
+<div class="bar"><span id="party"></span><button class="round" id="audio" aria-label="Sound"></button>
+<a id="admin" href="admin.html"><svg width="18" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 6V12Q3 18 12 22Q21 18 21 12V6Z"/><path d="m8 12 3 3 5-6"/></svg>Admin</a></div></header>
+<main id="menu"></main><div id="hero"></div>
+<section id="game" hidden>
+<div id="score"></div>
+<button class="round" id="pause" aria-label="Pause or leave"></button>
+<div id="guide" role="status"></div><div id="feedback" role="status"></div><div id="caption"></div>
+<div id="meter" hidden><b></b><i></i></div>
+<div id="controls">
+<div id="move"><div id="stick"><i></i></div></div>
+<div id="pad"></div></div><div id="stam"><i></i></div>
+<div id="targets"></div><div id="panel" hidden></div>
+</section>
+<div id="toasts" role="status"></div><div id="invite"></div>
+<section id="load" aria-label="Dot Hoops">
+  <!-- The arena is self-contained so the first frame also works offline. -->
+  <svg class="opening-arena" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="houseLight" cx=".5" cy=".47" r=".66">
+        <stop stop-color="#394651"/><stop offset=".52" stop-color="#1c242c"/><stop offset="1" stop-color="#090c11"/>
+      </radialGradient>
+      <linearGradient id="beech" x2="0" y2="1">
+        <stop stop-color="#68432e"/><stop offset=".13" stop-color="#c58958"/><stop offset=".48" stop-color="#875331"/><stop offset="1" stop-color="#321e16"/>
+      </linearGradient>
+      <linearGradient id="bleachers" x2="0" y2="1">
+        <stop stop-color="#101720"/><stop offset=".52" stop-color="#29343e"/><stop offset="1" stop-color="#131c25"/>
+      </linearGradient>
+      <linearGradient id="haze" x2="0" y2="1">
+        <stop stop-color="#e4f4ff" stop-opacity=".26"/><stop offset="1" stop-color="#b4d1e3" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="lamplight">
+        <stop stop-color="#fff8e7" stop-opacity=".78"/><stop offset=".2" stop-color="#fff4d7" stop-opacity=".29"/>
+        <stop offset=".62" stop-color="#cfdeff" stop-opacity=".075"/><stop offset="1" stop-color="#f3e7ca" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="floorGloss">
+        <stop stop-color="#fff1c4" stop-opacity=".75"/><stop offset=".22" stop-color="#ffe6bf" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#ffe6bf" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="vignette" x2="0" y2="1">
+        <stop stop-color="#060b10" stop-opacity=".15"/><stop offset=".23" stop-color="#070b0f" stop-opacity="0"/>
+        <stop offset=".48" stop-color="#060b11" stop-opacity=".57"/><stop offset=".66" stop-color="#0e1217" stop-opacity=".34"/>
+        <stop offset="1" stop-color="#080c11" stop-opacity=".98"/>
+      </linearGradient>
+      <pattern id="arenaSeats" width="127" height="38" patternUnits="userSpaceOnUse">
+        <path d="M0 10H127M0 29H127" stroke="#070c13" stroke-width="7" stroke-dasharray="9 5"/>
+        <path d="M1 7h6m16 0h2m26 0h4m28 0h3m13 0h5m-65 18h6m12 0h2m48 0h3" stroke="#a4b9be" opacity=".37" stroke-width="3"/>
+        <path d="M14 11h3m59 14h5m41-16h3m-99 20h2" stroke="#f59859" opacity=".54" stroke-width="3"/>
+        <path d="M4 24h2m52-15h2m33 16h2" stroke="#ffefd0" stroke-width="2.5"/>
+      </pattern>
+      <pattern id="floorGrain" width="168" height="60" patternUnits="userSpaceOnUse">
+        <path d="M0 0h168v8H0zM0 40h168v5H0z" fill="#fff9cd" opacity=".09"/>
+        <path d="M0 9h168v11H0zM0 48h168v11H0z" fill="#21130e" opacity=".12"/>
+        <path d="M0 0H168M0 21H168M0 45H168M11 0v21M77 21v24M134 45v15" fill="none" stroke="#281b17" opacity=".37"/>
+        <path d="M38 14h40m26-12h54M11 29h85m-56 7h20m60 13h30M40 51h54M12 57h12" fill="none" stroke="#fff6d3" opacity=".17"/>
+      </pattern>
+      <g id="lightBank">
+        <rect x="-94" y="-14" width="188" height="28" rx="3" fill="#0c1318" stroke="#8a9190" stroke-opacity=".48"/>
+        <path d="M-84-5H90M-84 5H90" stroke="#fff7db" stroke-width="7" stroke-dasharray="11 6"/>
+        <ellipse rx="254" ry="115" fill="url(#lamplight)"/>
+      </g>
+      <g id="arenaSide">
+        <path d="M-50 24L800 238M-50 86L800 238M-50 144L800 258M203 0L800 240M290 0L800 240M549 0L800 240"
+              stroke="#71818c" stroke-width="3" opacity=".16" fill="none"/>
+        <path d="M0 207Q300 300 800 299V598H0Z" fill="url(#bleachers)"/>
+        <path d="M0 230Q290 312 800 310V571H0Z" fill="url(#arenaSeats)" opacity=".76"/>
+        <path d="M0 226Q284 306 800 310M0 345Q270 408 800 405M0 445Q288 482 800 481"
+              stroke="#0b1219" stroke-width="28" fill="none"/>
+        <path d="M0 224Q300 301 800 308M0 441Q290 477 800 476"
+              stroke="#bbc6d2" opacity=".56" stroke-width="3" stroke-dasharray="2 14 4 19" fill="none"/>
+        <path d="M0 336Q353 407 800 398" stroke="#ff6b32" opacity=".9" stroke-width="5" fill="none"/>
+        <path d="M0 346Q353 417 800 408" stroke="#ff8750" opacity=".73" stroke-width="3" stroke-dasharray="87 12 5 12" fill="none"/>
+        <path d="M-8 545Q330 565 800 561V606H0Z" fill="#101921"/>
+        <path d="M0 578H800" stroke="#f46128" opacity=".84" stroke-width="9" stroke-dasharray="192 12 9 8 9 8"/>
+        <path d="M238 142L-130 648H959L409 148Z" fill="url(#haze)" opacity=".54"/>
+        <path d="M592 200L269 675H1167L671 199Z" fill="url(#haze)" opacity=".46"/>
+        <path d="M318 0V142M574 0V190M655 0V205" stroke="#0a0e14" stroke-width="5"/>
+        <use href="#lightBank" transform="translate(316 142) rotate(9) scale(1.1)"/>
+        <use href="#lightBank" transform="translate(617 197) rotate(5) scale(.63)"/>
+      </g>
+      <g id="reflection">
+        <ellipse cx="318" cy="754" rx="152" ry="242" transform="rotate(14 318 754)" fill="url(#floorGloss)"/>
+        <ellipse cx="671" cy="652" rx="78" ry="140" fill="url(#floorGloss)" opacity=".8"/>
+      </g>
+      <clipPath id="floorBounds"><path d="M0 591H1600V1000H0Z"/></clipPath>
+    </defs>
+    <path fill="url(#houseLight)" d="M0 0H1600V1000H0Z"/>
+    <use href="#arenaSide"/><use href="#arenaSide" transform="translate(1600) scale(-1 1)"/>
+    <g fill="#192431" stroke="#a8bccb" stroke-width="4">
+      <path d="M773 593V490L789 354H811L827 490V593Z" stroke="#222b32"/>
+      <rect x="735" y="262" width="130" height="76" rx="2" fill="#182733" fill-opacity=".85"/>
+      <rect x="778" y="297" width="44" height="30" fill="none" stroke-width="3"/>
+      <path d="M776 329L786 366H814L824 329M784 329L799 366L814 329M778 340H822M782 353H818" fill="none" stroke-width="1.8"/>
+      <path d="M775 328H825" stroke="#ff682c" stroke-linecap="round" stroke-width="6"/>
+    </g>
+    <g clip-path="url(#floorBounds)">
+      <path fill="url(#beech)" d="M0 591H1600V1000H0Z"/>
+      <use href="#reflection"/><use href="#reflection" transform="translate(1600) scale(-1 1)"/>
+      <path d="M0 591H1600V1000H0Z" fill="url(#floorGrain)"/>
+      <path d="M0 602H1600M514 603L60 1000M1086 603L1540 1000" stroke="#ffefcf" opacity=".72" stroke-width="4" fill="none"/>
+      <path d="M0 622C-71 838 1671 838 1600 622" stroke="#fff1d8" opacity=".85" stroke-width="7" fill="none"/>
+      <path d="M0 963Q800 676 1600 963V1000H0Z" stroke="#151a1d" opacity=".65" stroke-width="11" fill="none"/>
+      <path d="M0 1000Q800 701 1600 1000" stroke="#fff1d8" opacity=".59" stroke-width="5" fill="none"/>
+      <path d="M800 596V1000" stroke="#fff1d8" opacity=".33" stroke-width="4"/>
+    </g>
+    <path d="M0 0H1600V1000H0Z" fill="url(#vignette)"/>
+  </svg>
+  <div class="intro" aria-hidden="true">
+    <strong>
+      <span class="intro-d">D</span>
+      <i class="intro-track">
+        <span class="intro-shadow"></span>
+        <span class="intro-ball">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="dotFinish" cx=".32" cy=".22" r=".8">
+                <stop stop-color="#ffb358"/><stop offset=".54" stop-color="#ff6b32"/><stop offset="1" stop-color="#b63a13"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="47" fill="#ff6b32"/>
+            <g class="intro-seams">
+              <circle cx="50" cy="50" r="47" fill="url(#dotFinish)"/>
+              <g class="intro-lines" fill="none" stroke="#14191e" stroke-width="6" stroke-linecap="round">
+                <path d="M18 16Q74 48 18 84M82 16Q26 48 82 84"/>
+                <path d="M7 47Q50 27 93 47Q79 60 59 60M41 60Q21 59 7 47"/>
+              </g>
+            </g>
+          </svg>
+        </span>
+      </i>
+      <span class="intro-t">T</span>
+      <span class="intro-hoops">HOOPS</span>
+    </strong>
+    <span class="intro-studio">A Dot game</span>
+  </div>
+  <div class="opening-footer">
+    <div class="opening-progress">
+      <div class="opening-status"><span id="loadtext" role="status">Warming up the court</span><span id="loadpercent" aria-hidden="true">0%</span></div>
+      <progress id="bar" value="0" max="100" aria-label="Loading Dot Hoops"></progress>
+    </div>
+    <button id="skip" type="button" class="quiet">Skip intro<svg viewBox="0 0 22 20" width="20" height="20" fill="none" aria-hidden="true"><path d="M3 3L11 10 3 17M11 3L19 10 11 17" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></button>
+  </div>
+</section>
+<script src="config.js"></script>
+<script type="module">
+const skip=document.querySelector('#skip')
+skip.onclick=()=>{skip.dataset.skipped='1';skip.textContent='Loading…';skip.disabled=true}
+import('./sound.js').then(m=>m.prime()).catch(()=>{})
+import('./main.js').catch(e=>{
+  console.error(e)
+  document.querySelector('#loadtext').textContent='Could not open the game. Check your connection.'
+  skip.disabled=false;skip.textContent='Retry'
+  document.querySelector('#skip').onclick=()=>location.reload()
+})
+</script>
+</body></html>

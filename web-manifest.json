@@ -1,0 +1,191 @@
+{
+  "title": "Dot Hoops",
+  "stamp": "aa9f15fdf732",
+  "files": [
+    {
+      "name": "admin.html",
+      "bytes": 440,
+      "sha256": "9f8f810675d1cf000da80e81ce8a198e1caaf5c23229b12d56028cab904574ac"
+    },
+    {
+      "name": "app.css",
+      "bytes": 26288,
+      "sha256": "259abda583fc45dfd43e82c0a5a9d5b9009a30fefb6131299a787fe401f404f9"
+    },
+    {
+      "name": "assets/arena.glb",
+      "bytes": 3562240,
+      "sha256": "7c993baa94bd88b91936cb9587418bc4a5051ce03a9b93c46173a4e29d387170"
+    },
+    {
+      "name": "assets/arena.mp3",
+      "bytes": 97219,
+      "sha256": "a62a04fcc250b79087795caf5e0b96678073ac042a5353f9c305f111c684c51a"
+    },
+    {
+      "name": "assets/ball.glb",
+      "bytes": 107232,
+      "sha256": "a418e0262b8553f02fc4476ba45b9322d38329bab14db3fcff74ffe85ac85d53"
+    },
+    {
+      "name": "assets/barlow-license.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "name": "assets/bold.woff2",
+      "bytes": 14268,
+      "sha256": "aeb2534cdbc600bc34bc99ad9ce546f83e9faf11c6c4011f540b727fae698980"
+    },
+    {
+      "name": "assets/controls.png",
+      "bytes": 206715,
+      "sha256": "55a65920e95423531d927eb9b07779c1ff79d3b6e6d2ccf573ed832941ff1c19"
+    },
+    {
+      "name": "assets/court.mp3",
+      "bytes": 243609,
+      "sha256": "ab31823acf08ab150d5726e7cd7739c591e71f7d14714c188e7f3fa7d8ba9d94"
+    },
+    {
+      "name": "assets/display.woff2",
+      "bytes": 21452,
+      "sha256": "8beab59bb49ab049063f8ffe199da96fc4c1ae44799eb4bb999ca7ee07d075bd"
+    },
+    {
+      "name": "assets/dm-license.txt",
+      "bytes": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "name": "assets/dot.svg",
+      "bytes": 299,
+      "sha256": "adaeb0a29ec287a7253cd24855d80674d581d92b47e666ae5e099abed32ee9ad"
+    },
+    {
+      "name": "assets/forgegui.css",
+      "bytes": 85,
+      "sha256": "7a163bbd10bf4a9b8260902f8a02e957c9bf8c8a702f03544b0898839440c9e8"
+    },
+    {
+      "name": "assets/forgegui.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "assets/outdoor.glb",
+      "bytes": 2135868,
+      "sha256": "c12a587e12b39d07b59a62d5d15c15bf65d7922dcbeb1c940649362909d9163a"
+    },
+    {
+      "name": "assets/park.mp3",
+      "bytes": 112893,
+      "sha256": "4f191033bbdacc6a3bd51de2ab16b181345045ef9b4a385da76bf2a7415d387a"
+    },
+    {
+      "name": "assets/player.glb",
+      "bytes": 1418588,
+      "sha256": "a9122d1e34b82f5274da656f3d4b06ab5b4782c5fa39ba7f932f8a1b872a5c3d"
+    },
+    {
+      "name": "assets/player_low.glb",
+      "bytes": 820108,
+      "sha256": "24ebb01cdf2935eb853961beecf96f2d5453730d8cbae824192e4e3a00724254"
+    },
+    {
+      "name": "assets/ref.glb",
+      "bytes": 653820,
+      "sha256": "aebcdcd67f67c98710349c654e9fadb53c29be2d002791760fdd701fbbaaab38"
+    },
+    {
+      "name": "assets/regular.woff2",
+      "bytes": 14272,
+      "sha256": "62cb4a24e2efb000ebd5690b2a1c5e0b74c69002714e562dbccab94c99657097"
+    },
+    {
+      "name": "assets/three-license.txt",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "name": "clubs.js",
+      "bytes": 6885,
+      "sha256": "f33471845424e5cb44f756bf3544a1bea28f7ef1f76ec2685d1c8b000c523e9d"
+    },
+    {
+      "name": "config.js",
+      "bytes": 36,
+      "sha256": "ab4daf3def0cf527b12fde8b19761417e6ccbd14765e2f1f973cae33a198a4b3"
+    },
+    {
+      "name": "controls.js",
+      "bytes": 5950,
+      "sha256": "4522dc97466ba061822c32260d831519b841a094e3a7945b3ba5d47be914e33e"
+    },
+    {
+      "name": "design.js",
+      "bytes": 6675,
+      "sha256": "d69e31709689ec6d7417ec6830c134b5329779ec2f6f31706654ec7b01ab7b1f"
+    },
+    {
+      "name": "game.js",
+      "bytes": 10891,
+      "sha256": "c061bf54d4cc8a6b590bb6bd8cc3c12a8bd02070d9591fa83c30bd0cb94c485b"
+    },
+    {
+      "name": "game.wasm",
+      "bytes": 76939,
+      "sha256": "0fe2512bcdf353a681b914f9341a77c67a2e6d05302a99ee462481bfc26d1783"
+    },
+    {
+      "name": "index.html",
+      "bytes": 10644,
+      "sha256": "89393598d8d33e7c3c6bb8ba8e6a4b5300d7f3d73584903024f8c1bbfac1a047"
+    },
+    {
+      "name": "main.js",
+      "bytes": 42638,
+      "sha256": "25593b2e5fc91b2113f5e23609be74dbdc9007eebf7f1a0f67138c1821fac512"
+    },
+    {
+      "name": "manifest.webmanifest",
+      "bytes": 225,
+      "sha256": "01998bd11b480f92b7f3208c34897ffac14771c1be529f23cde7f62bce399d73"
+    },
+    {
+      "name": "net.js",
+      "bytes": 182,
+      "sha256": "7cc24ddd32db5b6b2a033dc5a5743fcb177f13c8dd2afcde41ff57b20dbb7516"
+    },
+    {
+      "name": "play.js",
+      "bytes": 18167,
+      "sha256": "67776b5ed091816066f5a26178defd647b1af789409bda96fbc8eb7274f406ab"
+    },
+    {
+      "name": "routes.js",
+      "bytes": 3122,
+      "sha256": "c7249359985f2267a6b8ae6d6271dda538f88603f0af83cd1a3d8f2b55b80d33"
+    },
+    {
+      "name": "scene.js",
+      "bytes": 604938,
+      "sha256": "22ea0e322a37c5e4bfa3cdf1a6ca1cb34700f249bf6641dab4119d8841148056"
+    },
+    {
+      "name": "seasons.js",
+      "bytes": 28112,
+      "sha256": "acc94c35d943ca8ccb9cce496f8bdf010d0df5caaf7f5c6d6f6188b54bdd580e"
+    },
+    {
+      "name": "sound.js",
+      "bytes": 6624,
+      "sha256": "d9799e4567f709896a29e487313dc9b452848b004180e4676860ae0be5cea3df"
+    },
+    {
+      "name": "sw.js",
+      "bytes": 1519,
+      "sha256": "123bcaa9df2959ba9cf12205d08c54f7f148e90b54a67f9872b53dc84e0e1b56"
+    }
+  ]
+}
