@@ -37,7 +37,7 @@ jobs:
           import {createHash} from 'node:crypto'
           const sha=data=>createHash('sha256').update(data).digest('hex')
           const raw=fs.readFileSync('web-manifest.json')
-          assert.equal(sha(raw),'a2a254b42a6a33c4d600ba34b524102b8155eb998e097aaec111b3ae6edb7b30','Manifest mismatch')
+          assert.equal(sha(raw),'91a8d08b29e81218d8d50d5dae907d499d300ecef3885f292c96580b7e3d7ce4','Manifest mismatch')
           const {title,files}=JSON.parse(raw)
           assert.equal(title,'Dot Hoops')
           const names=files.map(f=>f.name).sort()

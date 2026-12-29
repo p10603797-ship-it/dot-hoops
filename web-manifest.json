@@ -1,6 +1,6 @@
 {
   "title": "Dot Hoops",
-  "stamp": "aa9f15fdf732",
+  "stamp": "61cdf0634f70",
   "files": [
     {
       "name": "admin.html",
@@ -9,8 +9,8 @@
     },
     {
       "name": "app.css",
-      "bytes": 26288,
-      "sha256": "259abda583fc45dfd43e82c0a5a9d5b9009a30fefb6131299a787fe401f404f9"
+      "bytes": 26287,
+      "sha256": "0da69df0529c4ae9f6096b7641c4ab445c602f8003312aca8d6bfd7cda32d282"
     },
     {
       "name": "assets/arena.glb",
@@ -139,8 +139,8 @@
     },
     {
       "name": "index.html",
-      "bytes": 10644,
-      "sha256": "89393598d8d33e7c3c6bb8ba8e6a4b5300d7f3d73584903024f8c1bbfac1a047"
+      "bytes": 10651,
+      "sha256": "97cd5fd23d5f47d3e055fd63cdb92abe8e76af70eb37ee89c6a42ae50a2ea099"
     },
     {
       "name": "main.js",
@@ -185,7 +185,7 @@
     {
       "name": "sw.js",
       "bytes": 1519,
-      "sha256": "123bcaa9df2959ba9cf12205d08c54f7f148e90b54a67f9872b53dc84e0e1b56"
+      "sha256": "5d9be7c128796a2c5535ee40bcad0bd58e4b0f319ee04b9da6531cbd271f7ccc"
     }
   ]
 }
