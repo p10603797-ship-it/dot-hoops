@@ -1,16 +1,16 @@
 {
   "title": "Dot Hoops",
-  "stamp": "61cdf0634f70",
+  "stamp": "6aab2fef8500",
   "files": [
     {
       "name": "admin.html",
-      "bytes": 440,
-      "sha256": "9f8f810675d1cf000da80e81ce8a198e1caaf5c23229b12d56028cab904574ac"
+      "bytes": 367,
+      "sha256": "2b6853fa9808af5d1db393d615c21649b9a35b0ae5f6466591a15e746f3fb2c6"
     },
     {
       "name": "app.css",
-      "bytes": 26287,
-      "sha256": "0da69df0529c4ae9f6096b7641c4ab445c602f8003312aca8d6bfd7cda32d282"
+      "bytes": 27937,
+      "sha256": "6752a2cab5abdce5db86e66c66ebb7b565bc856e927ab5115b59ba3c31b0eef3"
     },
     {
       "name": "assets/arena.glb",
@@ -114,8 +114,8 @@
     },
     {
       "name": "config.js",
-      "bytes": 36,
-      "sha256": "ab4daf3def0cf527b12fde8b19761417e6ccbd14765e2f1f973cae33a198a4b3"
+      "bytes": 138,
+      "sha256": "742a955f9b4661c7ead01b0266300fc8baeadbe2778cc102ce24fb95a2c41564"
     },
     {
       "name": "controls.js",
@@ -144,8 +144,8 @@
     },
     {
       "name": "main.js",
-      "bytes": 42638,
-      "sha256": "25593b2e5fc91b2113f5e23609be74dbdc9007eebf7f1a0f67138c1821fac512"
+      "bytes": 43175,
+      "sha256": "48058a8e8b47902c8cab94fa769e21883c9f48d62c9bdb55e8cc425eb6fbd3fe"
     },
     {
       "name": "manifest.webmanifest",
@@ -154,13 +154,13 @@
     },
     {
       "name": "net.js",
-      "bytes": 182,
-      "sha256": "7cc24ddd32db5b6b2a033dc5a5743fcb177f13c8dd2afcde41ff57b20dbb7516"
+      "bytes": 10382,
+      "sha256": "e6e009ede177955af71d901c28fb1ca5fccec74dc75f91b320fe31bd5bd55b04"
     },
     {
       "name": "play.js",
-      "bytes": 18167,
-      "sha256": "67776b5ed091816066f5a26178defd647b1af789409bda96fbc8eb7274f406ab"
+      "bytes": 18568,
+      "sha256": "81572fb52640009da79cfeefe6f933d6c5a68b81b398953ebd2ff4ee5829c634"
     },
     {
       "name": "routes.js",
@@ -184,8 +184,8 @@
     },
     {
       "name": "sw.js",
-      "bytes": 1519,
-      "sha256": "5d9be7c128796a2c5535ee40bcad0bd58e4b0f319ee04b9da6531cbd271f7ccc"
+      "bytes": 1588,
+      "sha256": "54370677653d58f847eda08cb8e42989e7f211b02027a3c38c65a1564f131778"
     }
   ]
 }

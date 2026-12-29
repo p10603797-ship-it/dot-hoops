@@ -12,7 +12,7 @@ export function gameEngine(w,scene,ui){
  const config=ui.options,score=$('#score'),panel=$('#panel'),meter=$('#meter'),guide=$('#guide'),feedback=$('#feedback')
  const set=(el,x)=>{if(el.textContent!==x)el.textContent=x}
  const controls=createControls({
-  enabled:()=>live&&ready&&!paused&&!replay&&!o.watch,options:config,
+  enabled:()=>live&&ready&&!paused&&!replay&&!o.watch&&(!online||!net.friends||net.connected),options:config,
   cancel:()=>{if(online)net.cancel();else w._dh_cancel(seat)},
   cut:()=>{
     const p=s.players[seat],dir=side&&o.full?-1:1
@@ -55,7 +55,7 @@ export function gameEngine(w,scene,ui){
      const pick=i<opts.n&&opts.roster?.[j]||i>=opts.n&&opts.opponentRoster?.[j]||remote||(i===seat&&!opts.watch?(opts.build||p):null)
      const d={...roster(teamIndex,j),...pick,team:teamIndex,bot:!!(!remote&&(i!==seat||opts.watch)),away:!!(opts.away?i<opts.n:i>=opts.n&&opts.n)}
      if(!d.name)d.name=remote?.handle||'Player'
-     if(remote&&remote.id===net.user?.id)for(const k of ['skin','hair','hairColor','sleeve','shoes','face','frame','shape'])d[k]=p[k]
+     if(remote&&(net.friends?i===seat:remote.id===net.user?.id))for(const k of ['skin','hair','hairColor','sleeve','shoes','face','frame','shape'])d[k]=p[k]
      if(i>=opts.n&&opts.n&&desc[0]?.team!==undefined){
         const brightness=(c)=>{const [r,g,b]=c.slice(1).match(/../g).map(x=>parseInt(x,16));return .21*r+.72*g+.07*b}
         const home=brightness(teams[team][opts.away?3:2]),away=brightness(teams[opponent][d.away?3:2])
@@ -112,6 +112,7 @@ export function gameEngine(w,scene,ui){
     venueName=o.outdoor||o.court==='Outdoor'?'park':o.n?'arena':'training'
     venue(venueName);stepAt=-1;footwork=null
     ready=true;last=performance.now()
+    if(online&&net.friends)net.loaded(o.id)
     if(s)display()
    }catch(e){console.error(e);close();ui.home();ui.toast('Court did not load. Reconnect and retry.')}
  }
@@ -209,10 +210,10 @@ export function gameEngine(w,scene,ui){
    else if(o.watch)tip='Watching · AI vs AI'
    else if(debug)tip='Bot · '+(s.players.find(q=>!q.human)?.decision||'Solo')
    else if(!o.n&&!p.attempts)tip='Hold Shoot or Space · release in the green'
-   else if(s.tick<165&&o.n)tip=online?'Online · '+o.mode:desc[seat].name+'  •  '+o.mode+'  •  vs AI'
+   else if(s.tick<165&&o.n)tip=online?(net.friends?'1v1 · vs '+desc[1-seat].name:'Online · '+o.mode):desc[seat].name+'  •  '+o.mode+'  •  vs AI'
    else tip=''
    if(statsOn&&frameStats.length)tip=`${(1000/(frameStats.slice(-60).reduce((a,b)=>a+b,0)/Math.min(60,frameStats.length))).toFixed(0)} FPS · ${scene.info.calls} draws`
-   set(guide,tip)
+   set(guide,online&&net.friends&&net.notice||tip)
  }
  const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
  let checkpoints=0
@@ -235,7 +236,7 @@ export function gameEngine(w,scene,ui){
      sounds();lastEvent=s.eventId
      scene.render(s,dt,seat,(t-prev.tick)/Math.max(1,s.tick-prev.tick),prev);display();return
    }
-   if(!s){set(guide,'Waiting for players…');return}
+   if(!s){set(guide,online&&net.friends&&net.notice||'Waiting for players…');return}
    rem=Math.min(.2,rem+dt)
    let alpha=1
    while(rem>=1/60&&live){
@@ -291,9 +292,9 @@ export function gameEngine(w,scene,ui){
    <div class="row"><button class="secondary" data-p="camera">${esc(config().camera)}</button>
    <button class="secondary" data-p="volume">Sound ${config().mute?'off':'on'}</button></div>
    ${available?'<div class="row"><button class="secondary" data-p="timeout">Timeout</button><button class="secondary" data-p="sub">Substitute</button></div>':''}
-   ${online?'<div class="row"><button class="secondary" data-p="call">Screen left</button><button class="secondary" data-p="retry">Reconnect</button></div><div class="row"><button class="secondary" data-p="open">I’m open</button><button class="secondary" data-p="swap">Switch</button></div>':''}
-   <div class="row"><button class="secondary" data-p="stats">FPS ${statsOn?'on':'off'}</button><button class="secondary" data-p="debug">Bot tips ${debug?'on':'off'}</button></div>
-   <p>Move with the stick or WASD. Hold Shoot or Space for half a second. Pass with E, screen with Q, guard with G and block with B.</p>
+   ${online&&!net.friends?'<div class="row"><button class="secondary" data-p="call">Screen left</button><button class="secondary" data-p="retry">Reconnect</button></div><div class="row"><button class="secondary" data-p="open">I’m open</button><button class="secondary" data-p="swap">Switch</button></div>':''}
+   <div class="row"><button class="secondary" data-p="stats">FPS ${statsOn?'on':'off'}</button>${online&&net.friends?'<button class="secondary" data-p="retry">Reconnect</button>':'<button class="secondary" data-p="debug">Bot tips '+(debug?'on':'off')+'</button>'}</div>
+   <p>Move with the stick or WASD. Hold Shoot or Space for half a second. ${online&&net.friends?'Guard with G, steal with R and block with B.':'Pass with E, screen with Q, guard with G and block with B.'}</p>
    ${!o.n?'<button class="secondary" data-p="finish">Finish training</button>':''}
    <button class="quiet" data-p="quit">${online?'Leave match':'Quit to home'}</button></div>`
  }
@@ -329,5 +330,5 @@ export function gameEngine(w,scene,ui){
    else if(now-displayAt>(config().motion?300:1000/30)){scene.pose(Math.min(.1,(now-displayAt)*.001),now*.001);displayAt=now}
    requestAnimationFrame(animate)
  }
- return {start,sim,state,leave,pause,animate,close,attributes:d=>JSON.parse(w.UTF8ToString(w._dh_attributes(d.height,d.weight,d.reach))),get live(){return live},get online(){return online&&live},get stats(){return frameStats.slice()}}
+ return {start,sim,state,leave,pause,animate,close,cancel,attributes:d=>JSON.parse(w.UTF8ToString(w._dh_attributes(d.height,d.weight,d.reach))),get live(){return live},get online(){return online&&live},get stats(){return frameStats.slice()}}
 }

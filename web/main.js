@@ -105,7 +105,8 @@ function profilePage(){
 }
 function home(){
  if(!profile.name)return profilePage()
- if(net.match&&!game?.live)net.leave()
+ if(net.friends&&net.inviteCode)return online()
+ if((net.match||net.friends)&&!game?.live)net.leave()
  const t=teams[profile.team]
  show('home',`<div class="summary">${crest(profile.team)}<div style="min-width:0"><div class="tag">${t[0]} · #${profile.number} · ${profile.position}</div><h1 class="playerlabel">${esc(profile.name)}</h1><small>${net.user?'@'+esc(net.user.handle)+' · Linked for online play':'Only on this device'} · ${profile.xp} XP</small></div></div>
  <div class="stack">${big('play','Play','play')}<div class="grid">${tile('online','Online','online')}${tile('player','My Player','user')}${tile('teams','Teams','teams')}${tile('training','Training','target')}${season?tile('Career','Career','trophy')+tile('League','League','cup'):''}${tile('history','Replay room','clock')}${tile('settings','Settings','settings')}</div></div>`)
@@ -115,7 +116,7 @@ function playPage(){
  page('play','Play',`<div class="stack">
  ${list('setup:Quick Game','Quick Game','Choose teams, lineups and rules','court')}
  ${list('setup:Head to Head','Head to Head','1v1 · Half court · First to 21','target')}
- ${list('online:coop','Run Together','Invite a teammate to face bots','online')}
+ ${net.friends?list('online','Online 1v1','Create a room or join with a code','online'):list('online:coop','Run Together','Invite a teammate to face bots','online')}
  ${list('setup:Pickup','Pickup','1v1 to 5v5 · Indoor or outdoor','teams')}
  ${list('setup:Last Possession','Last Possession','6.8 seconds · Down two','clock')}
  ${season?'<div class="grid">'+tile('Cup','Cup Nights','cup')+tile('Squad','Squad','teams')+tile('Eras','Eras','clock')+tile('courtside','Courtside','court')+'</div>':''}
@@ -313,8 +314,8 @@ function results(r,archive=false){
  <div class="row callout">${[['FG',p.made+'/'+p.attempts],['PTS',p.points],['AST',p.assists],['REB',p.rebounds],['STL',p.steals]].map(([label,n])=>`<div class="stat"><b>${n}</b><small>${label}</small></div>`).join('')}</div>
  <div class="section">${r.xp?'<span class="tag">+'+r.xp+' XP · Solo</span>':''}${r.note?'<p>'+esc(r.note)+'</p>':''}</div>
  <div class="stack">
- ${!archive&&human?big('together','Team up','teams'):''}
- ${archive?'':seasonal?big(o.mode,'Continue'):human?btn('rematch','Rematch'):big('rematch',o.n?'Rematch':'Run it back','rotate')}
+ ${!archive&&human&&!net.friends?big('together','Team up','teams'):''}
+ ${archive?'':o.online&&net.friends?big('online','New 1v1','online'):seasonal?big(o.mode,'Continue'):human?btn('rematch','Rematch'):big('rematch',o.n?'Rematch':'Run it back','rotate')}
  <div class="row">${r.frames?.length?btn('replay','Replay'):''}${btn('box','Box score')}${btn(archive?'history':'home',archive?'History':'Home')}</div></div>
  ${vs?'<p class="section">'+r.desc.map(d=>esc(d.name)+(d.bot?' (AI)':'')).join(' · ')+'</p>':''}`,'scroll')
  record.archive=archive
@@ -357,6 +358,7 @@ function lobbyView(){
  $('#inbox').innerHTML=inbox?.length?'<div class="tag section">Inbox</div>'+inbox.slice(0,6).map(x=>'<p>'+esc(x.text)+'</p>').join(''):''
 }
 function online(mode){
+ if(net.friends)return net.open({profile,page,toast,esc,icon,crest,teams})
  if(mode)inviteMode=mode
  if(!net.user)return page('online','Online',`<div class="stack"><div class="callout"><h3>${net.enabled?'Link this profile':'Device-only game'}</h3><p>${net.enabled?'Register or sign in on the account site. Your player and solo progress stay on this device.':'This edition has solo matches and training. Online challenges need a separate game server.'}</p></div>
  ${net.enabled?big('link','Sign in or register','online'):''}${btn('setup:Head to Head','Play 1v1 against AI')}</div>`)
@@ -387,6 +389,8 @@ function person(id,mode=inviteMode,team=num('onlineTeam')||0){
  <div class="row">${btn('report','Report')}${btn('block','Block')}</div></div>`,'scroll','online')
 }
 function netEvent(event,d){
+ if(net.friends&&event==='friendReset')return game?.cancel()
+ if(net.friends&&event==='friendEnd'){if(game?.online)game.close();return online()}
  if(event==='status'||event==='error'){
    if(event==='status'&&/Connected|Reconnect|Offline/.test(d))onlineStatus=d
    if(screen!=='load'&&d!=='Connected')toast(d)
@@ -400,11 +404,11 @@ function netEvent(event,d){
  else if(event==='end'&&game?.online){game.close();home();toast(d)}
 }
 function courtside(){
- page('courtside','Courtside',`<div class="stack">${list('online','Active courts',net.user?net.lobby.players.length+' visible':'Sign in to see active players','online')}
+ page('courtside','Courtside',`<div class="stack">${net.friends?list('online','Online 1v1','Create a room or join with a code','online'):list('online','Active courts',net.user?net.lobby.players.length+' visible':'Sign in to see active players','online')}
  ${list('teams','Clubhouse','Browse all eight teams','teams')}
  ${list('daily','Daily opponent',teams[(Math.floor(Date.now()/86400000)+profile.team)%7===profile.team?7:(Math.floor(Date.now()/86400000)+profile.team)%7][0]+' · AI','target')}
  ${list('practice:Skills Course','Movement course','Hit as many gates as possible','clock')}
- ${list('online:party','Form a party','Invite up to four teammates','user')}</div>`,'scroll','play')
+ ${net.friends?'':list('online:party','Form a party','Invite up to four teammates','user')}</div>`,'scroll','play')
 }
 async function signedOut(){
  if(game?.live)game.close()

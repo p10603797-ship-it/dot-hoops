@@ -1,6 +1,12 @@
 # Dot Hoops
 
-An original 3D basketball game by Dot for touchscreens, keyboard and gamepad. This browser edition saves your player and solo progress on this device. Online matches and account services are unavailable in this edition.
+An original 3D basketball game by Dot for touchscreens, keyboard and gamepad. This browser edition saves your player and solo progress on this device. [Play Dot Hoops](https://p10603797-ship-it.github.io/dot-hoops/) supports private online 1v1 matches with a friend.
+
+## Play a friend
+
+Choose **Online → Create 1v1** and share the invite link or six-character room code privately. Your friend opens **Online**, enters the code and taps **Join**. Keep the waiting screen open. A room expires after ten minutes if nobody joins.
+
+The server uses the same C++ simulation as solo play. It controls the clock, scoring, ball and possession. Your opponent sees your player name and appearance. Rooms use temporary guest seats. Your device profile stays local and online matches give no ranked points.
 
 ## Controls
 
